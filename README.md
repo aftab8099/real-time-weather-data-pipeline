@@ -6,26 +6,41 @@ A Python and PostgreSQL data engineering project that ingests weather data from 
 
 ```text
 Open-Meteo Weather API
+
           |
           v
+
    Python Ingestion
+
           |
           v
+
     Raw JSON Files
+
           |
           v
+
   Data Validation
+
           |
           v
+
  Python + Psycopg2
+
           |
           v
+
       PostgreSQL
+
       /         \
+
 Ingestion Runs   Weather Data
+
                      |
                      v
+
               Daily Weather Mart
+
 ```
 
 ## Tech Stack
@@ -54,11 +69,15 @@ Ingestion Runs   Weather Data
 
 ```text
 real-time-weather-data-pipeline/
+
 ├── data/
 │   └── raw/
+
 ├── logs/
+
 ├── sql/
 │   └── schema.sql
+
 ├── src/
 │   ├── ingestion/
 │   │   └── weather_api.py
@@ -70,11 +89,17 @@ real-time-weather-data-pipeline/
 │   ├── db.py
 │   ├── init_db.py
 │   └── pipeline.py
+
 ├── tests/
+
 ├── .env.example
+
 ├── .gitignore
+
 ├── requirements.txt
+
 └── run_pipeline.ps1
+
 ```
 
 ## Prerequisites
@@ -89,6 +114,7 @@ real-time-weather-data-pipeline/
 
 ```bash
 git clone https://github.com/aftab8099/real-time-weather-data-pipeline.git
+
 cd real-time-weather-data-pipeline
 ```
 
@@ -98,6 +124,7 @@ On Windows PowerShell:
 
 ```powershell
 python -m venv venv
+
 .\venv\Scripts\Activate.ps1
 ```
 
@@ -153,13 +180,19 @@ python -m pytest -v
 - Configuration and secret management
 - Git-based version control
 
+## Resume Bullets
+
+- Built an automated ETL pipeline in Python that ingests weather data for multiple Indian cities from the Open-Meteo REST API, stores raw JSON responses for traceability, and loads validated records into PostgreSQL.
+- Implemented idempotent UPSERT loading with ingestion-run tracking and data-quality checks, so repeated pipeline runs never create duplicate weather records.
+- Built a daily weather data mart in PostgreSQL for temperature, humidity, precipitation and wind-speed analysis, covered by automated pytest tests for API behaviour, validation and UPSERT logic.
+
 ## Future Improvements
 
 - Schedule recurring pipeline runs with Apache Airflow.
 - Add retry policies and more robust API failure handling.
 - Add structured logging and monitoring.
 - Containerize the application using Docker.
-- Deploy the pipeline to AWS.
+- Deploy the pipeline on Azure (Azure Data Factory for orchestration, Azure Database for PostgreSQL for storage).
 - Add data freshness and pipeline failure alerts.
 
 ## Author
